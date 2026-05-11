@@ -40,6 +40,11 @@ app.put('/tasks/:id',
 
 )
 
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(err.status || 500).json({ error: err.message });
+});
+
 app.listen(port, () => {
     console.log(`Running server on http://localhost:${port}`);
 })
